@@ -129,21 +129,19 @@ Expression* parseAdditiveExpression() {
 }
 
 Expression* parseAssignmentExpression() {
+  Expression* left = parseAdditiveExpression();
 
-  Expression* accumulator = parseAdditiveExpression();
-  if (accumulator->type != EXPRESSION_IDENTIFIER) { die("expected identifier on left side of assignment"); }
+  if (p_peek()->type != EQUALS) { return left; }
 
-  while (p_peek()->type == EQUALS) {
+  if (left->type != EXPRESSION_IDENTIFIER) { die("expected identifier on left side of assignment"); }
 
-    Expression* curr = b_alloc(parserArena, sizeof(Expression));
-    curr->type = EXPRESSION_BINARY;
-    curr->binary.left = accumulator;
-    curr->binary.operator = p_advance()->type;
-    curr->binary.right = parseAdditiveExpression();
-    accumulator = curr;
-  }
+  Expression* curr = b_alloc(parserArena, sizeof(Expression));
+  curr->type = EXPRESSION_BINARY;
+  curr->binary.left = left;
+  curr->binary.operator = p_consume(EQUALS, NULL)->type;
+  curr->binary.right = parseAssignmentExpression();
 
-  return accumulator;
+  return curr;
 }
 
 Expression* parseExpression() {
@@ -176,7 +174,7 @@ Declaration* parseDeclaration() {
   curr->symbol = insertSymbol((SymbolTable*)context->symbolTable, curr->identifier);
 
   //there is an initializer
-  if (p_peek()->type == EQUALS) { curr->initializer = parseInitializer(); }
+  if (p_try(EQUALS)) { curr->initializer = parseInitializer(); }
 
   p_consume(SEMICOLON, "expected semicolon after declaration");
 
@@ -198,6 +196,7 @@ Statement* parseStatement() {
         curr->jump.expression = NULL;
         return curr;
       }
+      p_consume(RETURN, NULL);
       curr->jump.expression = parseExpression();
       return curr;
 

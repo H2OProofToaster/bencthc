@@ -80,7 +80,8 @@ const char* b_concatArray(Arena* a, const int num, const char** chars) {
   int currNum = 2;
   while (currNum < num) {
 
-    curr = b_concat(a, curr, chars[num]);
+    curr = b_concat(a, curr, chars[currNum]);
+    currNum++;
   }
 
   return curr;
