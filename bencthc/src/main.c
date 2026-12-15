@@ -7,7 +7,7 @@
 #include "exit.h"
 #include "allocator.h"
 #include "string.h"
-#include "syscall.h"
+#include "../../libc/include/syscall.h"
 #include "lexer.h"
 #include "parser.h"
 #include "codeGenerator.h"

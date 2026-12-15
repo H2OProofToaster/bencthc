@@ -4,7 +4,7 @@
 
 #include "string.h"
 #include "allocator.h"
-#include "iHateLibC.h"
+#include "../../libc/include/iHateLibC.h"
 
 size_t b_strlen(const char* data) {
 

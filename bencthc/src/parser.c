@@ -6,7 +6,7 @@
 
 #include "exit.h"
 #include "allocator.h"
-#include "iHateLibC.h"
+#include "../../libc/include/iHateLibC.h"
 #include "symbols.h"
 #include "string.h"
 

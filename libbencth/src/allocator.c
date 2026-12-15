@@ -4,8 +4,8 @@
 
 #include "allocator.h"
 #include "exit.h"
-#include "iHateLibC.h"
 #include "syscall.h"
+#include "stdlib.h"
 
 Arena* b_allocArena() {
 

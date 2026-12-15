@@ -4,7 +4,7 @@
 
 #include "print.h"
 #include "string.h"
-#include "syscall.h"
+#include "../../libc/include/syscall.h"
 
 void b_printString(const char *s) {
 
