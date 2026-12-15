@@ -2,9 +2,12 @@
 // Created by nick on 7/2/26.
 //
 
-#include "string.h"
+#include "b_string.h"
 #include "allocator.h"
-#include "../../libc/include/iHateLibC.h"
+#include "stddef.h"
+
+//integers are 32 bits
+#define INT_TO_STRING_SIZE 32
 
 size_t b_strlen(const char* data) {
 

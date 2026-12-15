@@ -5,7 +5,7 @@
 #include "symbols.h"
 #include "allocator.h"
 #include "exit.h"
-#include "string.h"
+#include "b_string.h"
 
 static Arena* symbolArena = NULL;
 

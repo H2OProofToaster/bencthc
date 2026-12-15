@@ -6,7 +6,7 @@
 
 #include "parser.h"
 #include "file.h"
-#include "string.h"
+#include "b_string.h"
 #include "allocator.h"
 #include "exit.h"
 #include "symbols.h"

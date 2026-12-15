@@ -6,9 +6,9 @@
 
 #include "exit.h"
 #include "allocator.h"
-#include "../../libc/include/iHateLibC.h"
+#include "stddef.h"
 #include "symbols.h"
-#include "string.h"
+#include "b_string.h"
 
 //forward declarations
 static Arena* parserArena;

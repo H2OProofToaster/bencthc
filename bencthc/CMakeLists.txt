@@ -9,9 +9,6 @@ add_executable(bencthc
 
 target_include_directories(bencthc PRIVATE include)
 
-target_link_libraries(bencthc PRIVATE
-    bencth_options
-    bencth::bencth
-)
+target_link_libraries(bencthc PRIVATE bencth_options bencth::bencth)
 
 install(TARGETS bencthc RUNTIME DESTINATION bin)
