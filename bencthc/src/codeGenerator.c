@@ -130,7 +130,7 @@ const char* generateExpression(const Expression* expression) {
       if (expression->binary.operator == EQUALS) {
 
         //left is guaranteed to be an identifier from parsing
-        writeInstruction("movq", 2, (const char*[]) { generateExpression(expression->binary.right),
+        writeInstruction("movl", 2, (const char*[]) { generateExpression(expression->binary.right),
                                                                   getStackOffset(getSymbol(context->symbolTable, expression->binary.left->identifier.identifier)) } );
 
         return NULL;
@@ -139,29 +139,29 @@ const char* generateExpression(const Expression* expression) {
       //load arguments into rax and rdx
       //move first argument into rax
       //movq <left>, %rax
-      writeInstruction("movq", 2, (const char*[]) { generateExpression(expression->binary.left), "%rax"} );
+      writeInstruction("movl", 2, (const char*[]) { generateExpression(expression->binary.left), "%eax"} );
 
       //move second argument into rbx
       //movq <right>, %rbx
-      writeInstruction("movq", 2, (const char*[]) { generateExpression(expression->binary.right), "%rbx"} );
+      writeInstruction("movl", 2, (const char*[]) { generateExpression(expression->binary.right), "%ebx"} );
 
       switch (expression->binary.operator) {
 
         case PLUS:
-          writeInstruction("addq", 2, (const char*[]) { "%rbx", "%rax"} );
+          writeInstruction("addl", 2, (const char*[]) { "%ebx", "%eax"} );
           break;
 
         case MINUS:
-          writeInstruction("subq", 2, (const char*[]) { "%rbx", "%rax"} );
+          writeInstruction("subl", 2, (const char*[]) { "%ebx", "%eax"} );
           break;
 
         case STAR:
-          writeInstruction("imul", 2, (const char*[]) { "%rbx", "%rax"} );
+          writeInstruction("imull", 2, (const char*[]) { "%ebx", "%eax"} );
           break;
 
         case FORWARD_SLASH: //clean division only; remainder gets thrown away
-          writeInstruction("cqo", 0, NULL); //sign extend rdx from rax
-          writeInstruction("idiv", 1, (const char*[]) { "%rbx" } );
+          writeInstruction("cltd", 0, NULL); //sign extend rdx from rax
+          writeInstruction("idivl", 1, (const char*[]) { "%ebx" } );
           break;
 
         default:
@@ -169,7 +169,7 @@ const char* generateExpression(const Expression* expression) {
       }
   }
 
-  return "%rax";
+  return "%eax";
 }
 
 /* # Generate Initializer 
@@ -206,7 +206,7 @@ void generateDeclaration(const Declaration* declaration) {
   //store initialized value if one
   if (declaration->initializer) {
 
-    writeInstruction("movq", 2, (const char*[]) { generateInitializer(declaration->initializer, declaration->typeSpecifier->type),
+    writeInstruction("movl", 2, (const char*[]) { generateInitializer(declaration->initializer, declaration->typeSpecifier->type),
                                                               getStackOffset(declaration->symbol) } );
   }
 }
@@ -223,7 +223,7 @@ void generateStatement(const Statement* statement) {
       //return is the only jump keyword right now
       //move return value into rax
       //mov <expression>, %rax
-      writeInstruction("movq", 2, (const char*[]) { generateExpression(statement->jump.expression), "%rax" } );
+      writeInstruction("movl", 2, (const char*[]) { generateExpression(statement->jump.expression), "%eax" } );
       return;
   }
 }
@@ -237,7 +237,7 @@ void generateFunction(const Function* function) {
 
   //prologue
   writeInstruction("pushq", 1, (const char*[]) { "%rbp" });
-  writeInstruction("movq", 2, (const char*[]) { "%rsp", "rbp" });
+  writeInstruction("movq", 2, (const char*[]) { "%rsp", "%rbp" });
 
   for (Declaration* declaration = function->declarations; declaration != NULL; declaration = declaration->next) {
 
