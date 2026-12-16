@@ -2,15 +2,14 @@
 // Created by nick on 6/26/26.
 //
 
-#include "utils/file.h"
-#include "utils/print.h"
-#include "utils/exit.h"
-#include "utils/allocator.h"
-#include "utils/string.h"
-#include "utils/syscalls/syscall.h"
-#include "structs.h"
+#include "file.h"
+#include "print.h"
+#include "exit.h"
+#include "allocator.h"
+#include "b_string.h"
+#include "../../libc/include/syscall.h"
 #include "lexer.h"
-#include "blindParser.h"
+#include "parser.h"
 #include "codeGenerator.h"
 
 int main(const int argc, char** argv) {
@@ -51,13 +50,13 @@ int main(const int argc, char** argv) {
 
   const Scanner* scanner = lex(fd);
 
-  const Parser* parser = parse(scanner);
+  const Source* source = parse((Scanner*)scanner);
 
-  Arena* codegenArena = generate(parser, name);
+  Arena* codegenArena = generate(source, name);
 
   //free arenas
   b_free(scanner->a);
-  b_free(parser->a);
+  b_free(source->a);
   b_free(codegenArena);
 
   return 0;

@@ -5,7 +5,7 @@
 #ifndef BENCTH_ALLOCATOR_H
 #define BENCTH_ALLOCATOR_H
 
-#include "iHateLibC.h"
+#include "stddef.h"
 
 #define ARENA_SIZE (64 * 1024 * 1024)
 

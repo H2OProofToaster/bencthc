@@ -5,8 +5,8 @@
 #include "file.h"
 
 #include "allocator.h"
-#include "syscalls/syscall.h"
-#include "iHateLibC.h"
+#include "syscall.h"
+#include "stddef.h"
 
 int b_fopen(const char* path, const int flags, const int mode) {
 

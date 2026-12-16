@@ -2,25 +2,12 @@
 // Created by nick on 7/2/26.
 //
 
-#include "string.h"
-
+#include "b_string.h"
 #include "allocator.h"
-#include "bencthc/src/scanner.h"
+#include "stddef.h"
 
-void b_lexemeToLiteral(Token* t) {
-
-  //allocate space in scanner arena
-  //hypothetically done right after the token struct,
-  //as it's allocated during scanning
-  t->literal.b_string = b_alloc(t->a, t->length + 1);
-
-  for (size_t i = 0; i < t->length; i++) {
-
-    t->literal.b_string[i] = t->lexeme[i];
-  }
-
-  t->literal.b_string[t->length] = '\0';
-}
+//integers are 32 bits
+#define INT_TO_STRING_SIZE 32
 
 size_t b_strlen(const char* data) {
 
@@ -82,4 +69,20 @@ char* b_concat(Arena* a, const char* b, const char* c) {
   ret[b_strlen(b) + b_strlen(c)] = '\0';
 
   return ret;
+}
+
+const char* b_concatArray(Arena* a, const int num, const char** chars) {
+
+  if (num == 0) { return NULL; }
+  if (num == 1) { return *chars; }
+
+  char* curr = b_concat(a, chars[0], chars[1]);
+  int currNum = 2;
+  while (currNum < num) {
+
+    curr = b_concat(a, curr, chars[currNum]);
+    currNum++;
+  }
+
+  return curr;
 }

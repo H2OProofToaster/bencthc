@@ -5,7 +5,7 @@
 #include "symbols.h"
 #include "allocator.h"
 #include "exit.h"
-#include "string.h"
+#include "b_string.h"
 
 static Arena* symbolArena = NULL;
 
@@ -43,4 +43,16 @@ Symbol* insertSymbol(SymbolTable* sT, const Token* token) {
   else { sT->tail->next = s; sT->tail = s; }
 
   return s;
+}
+
+Symbol* getSymbol(const SymbolTable* sT, const char* name) {
+
+  Symbol* curr = sT->head;
+  while (curr != NULL) {
+
+    if (b_strcmp(curr->token->literal.b_string, name) == 0) { return curr; }
+    curr = curr->next;
+  }
+
+  die("symbol does not exist");
 }

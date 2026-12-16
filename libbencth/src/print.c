@@ -3,9 +3,11 @@
 //
 
 #include "print.h"
+#include "b_string.h"
+#include "syscall.h"
 
-#include "string.h"
-#include "syscalls/syscall.h"
+//ints are 32 bits
+#define INT_TO_STRING_SIZE 32
 
 void b_printString(const char *s) {
 
