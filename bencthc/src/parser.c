@@ -190,14 +190,17 @@ Statement* parseStatement() {
     case RETURN:
       curr->type = STATEMENT_JUMP;
 
+      p_consume(RETURN, NULL);
+
       //check for empty expression
       if (p_try(SEMICOLON)) {
 
         curr->jump.expression = NULL;
         return curr;
       }
-      p_consume(RETURN, NULL);
+      
       curr->jump.expression = parseExpression();
+      p_consume(SEMICOLON, "expected semicolon after expression statement");
       return curr;
 
     default:
@@ -235,42 +238,38 @@ Function* parseFunction() {
   //declarations
   //only INT right now, but check for other types later
   
-  Declaration* declarationHead = NULL;
-  Declaration* declarationTail = NULL;
+  Declaration* tailD = NULL;
   while (p_peek()->type == INT) {
 
-    if (!declarationHead) {
+    Declaration* d = parseDeclaration();
 
-      declarationHead = parseDeclaration();
-      declarationTail = declarationHead;
+    if (!function->declarations) {
+
+      function->declarations = d;
     }
     else {
 
-      declarationTail->next = parseDeclaration();
-      declarationTail = declarationTail->next;
+      tailD->next = d;
     }
+    tailD = d;
   }
-  function->declarations = declarationHead;
-  declarationTail->next = NULL;
 
   //statements
-  Statement* statementHead = NULL;
-  Statement* statementTail = NULL;
+  Statement* tailS = NULL;
   while (p_peek()->type != RIGHT_BRACE) {
 
-    if (!statementHead) {
+    Statement* s = parseStatement();
 
-      statementHead = parseStatement();
-      statementTail = statementHead;
+    if (!function->statements) { 
+      
+      function->statements = s; 
     }
     else {
 
-      statementTail->next = parseStatement();
-      statementTail = statementTail->next;
+      tailS->next = s;
     }
+    tailS = s;
   }
-  function->statements = statementHead;
-  statementTail->next = NULL;
 
   p_consume(RIGHT_BRACE, "expected right brace after function body");
 

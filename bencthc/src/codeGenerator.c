@@ -223,12 +223,15 @@ void generateStatement(const Statement* statement) {
       //return is the only jump keyword right now
       //move return value into rax
       //mov <expression>, %rax
-      writeInstruction("movq", 2, (const char*[]) { generateExpression(statement->expression.expression), "%rax" } );
+      writeInstruction("movq", 2, (const char*[]) { generateExpression(statement->jump.expression), "%rax" } );
       return;
   }
 }
 
 void generateFunction(const Function* function) {
+
+  //push symbol table to context
+  context->symbolTable = function->symbolTable;
 
   writeLabel(function->identifier->literal.b_string);
 
@@ -250,6 +253,9 @@ void generateFunction(const Function* function) {
   writeInstruction("movq", 2, (const char*[]) { "%rbp", "%rsp" });
   writeInstruction("popq", 1, (const char*[]) { "%rbp" });
   writeInstruction("ret", 0, NULL);
+
+  //pop symbol table from context
+  context->symbolTable = context->symbolTable->outerScope;
 }
 
 Arena* generate(const Source* s, const char* name) {
