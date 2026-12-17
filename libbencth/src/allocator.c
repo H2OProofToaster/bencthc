@@ -5,7 +5,7 @@
 #include "allocator.h"
 #include "exit.h"
 #include "syscall.h"
-#include "stdlib.h"
+#include "stddef.h"
 
 Arena* b_allocArena() {
 
@@ -24,6 +24,20 @@ Arena* b_allocArenaSize(const size_t size) {
   a->cap = size - sizeof(Arena);
 
   return a;
+}
+
+void* b_unsafeAlloc(Arena* a, const size_t size) {
+
+  //don't round to prevent overflow
+
+  //check for overflow
+  if (a->cap < a->curr + size) { die("arena overflow"); }
+
+  char* base = (char*)a + sizeof(Arena);
+  void* mem = base + a->curr;
+  a->curr += size;
+
+  return mem;
 }
 
 void* b_alloc(Arena* a, size_t size) {

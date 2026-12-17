@@ -53,7 +53,7 @@ Arena* b_fread(const int fd) {
 
   Arena* data = b_allocArenaSize(sizeof(Arena) + size + 1);
 
-  char* buf = b_alloc(data, size + 1);
+  char* buf = b_unsafeAlloc(data, size + 1);
 
   for (size_t i = 0; i < size;) {
 

@@ -17,6 +17,7 @@ typedef struct {
 
 Arena* b_allocArena();
 Arena* b_allocArenaSize(size_t size);
+void* b_unsafeAlloc(Arena* a, size_t size);
 void* b_alloc(Arena* a, size_t size);
 void b_free(Arena* a);
 
