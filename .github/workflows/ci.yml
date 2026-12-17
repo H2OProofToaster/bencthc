@@ -1,8 +1,10 @@
 name: ci
 on:
   push:
-    branches: [main]
-  pull_request:
+    tags: # ignores alpha versions
+      - "v*.*.*" # releases
+      - "v*.*.*-beta*" # beta majors
+      - "v*.*.*-beta*.*" # beta minors
   workflow_dispatch: 
 
 jobs:
