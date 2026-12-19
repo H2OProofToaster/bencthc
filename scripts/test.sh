@@ -33,7 +33,7 @@ for directory in bencthc/tests/*/; do
     echo "PASS $name"
   else
     echo "FAIL $name (expected $expected, got $code)"
-    failures = $((failures + 1))
+    failures=$((failures + 1))
   fi 
 done 
 
