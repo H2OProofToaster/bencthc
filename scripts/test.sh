@@ -2,14 +2,14 @@
 set -euo pipefail
 
 # get compiler
-BENCTHC=build/bencthc/bencthc
+BENCTHC=build/bencthc
 OUT=build/testOut
 
 cd "$(dirname "$0")/.."
 mkdir -p "$OUT"
 
 # assemble runtime
-as runtime/b_crt.s -o "$OUT/b_crt.o" 
+as build/_deps/blibc-src/runtime/b_crt.s -o "$OUT/b_crt.o"
 
 failures=0
 
