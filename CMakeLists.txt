@@ -1,12 +1,12 @@
 cmake_minimum_required(VERSION 3.28.3)
-project(bencthc VERSION 89.1.0 LANGUAGES C)
+project(bencthc VERSION 89.2.0 LANGUAGES C)
 
 # fetch libc if building not from workspace root
 if(NOT TARGET c::c)
     include(FetchContent)
     FetchContent_Declare(blibc
             GIT_REPOSITORY https://github.com/H2OProofToaster/blibc.git
-            GIT_TAG v89.1.0-alpha1)
+            GIT_TAG v89.1.0-alpha.1)
     FetchContent_MakeAvailable(blibc)
 endif()
 
