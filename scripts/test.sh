@@ -1,19 +1,26 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+# relative paths resolve from bencthc
+cd "$(dirname "$0")/.."
+
 # get compiler
-BENCTHC=build/bencthc/bencthc
+BENCTHC="${BENCTHC:-build/bencthc}"
+[ -x "$BENCTHC" ] || { echo "compiler not found: $BENCTHC (set BENCTHC=...)"; exit 1; }
+
+CRT="${CRT:-build/_deps/blibc-src/runtime/b_crt.s}"
+[ -f "$CRT"  ] || { echo "c runtime not found: $CRT (set CRT=...)"; exit 1; }
+
 OUT=build/testOut
 
-cd "$(dirname "$0")/.."
 mkdir -p "$OUT"
 
 # assemble runtime
-as runtime/b_crt.s -o "$OUT/b_crt.o" 
+as "$CRT" -o "$OUT/b_crt.o"
 
 failures=0
 
-for directory in bencthc/tests/*/; do 
+for directory in tests/*/; do
   name=$(basename "$directory")
   expected=$(cat "$directory/expected")
 
