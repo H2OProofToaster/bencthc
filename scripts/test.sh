@@ -2,6 +2,7 @@
 set -euo pipefail
 
 # relative paths resolve from bencthc
+cd "$(dirname "$0")/.."
 
 # get compiler
 BENCTHC="${BENCTHC:-build/bencthc}"
@@ -12,7 +13,6 @@ CRT="${CRT:-build/_deps/blibc-src/runtime/b_crt.s}"
 
 OUT=build/testOut
 
-cd "$(dirname "$0")/.."
 mkdir -p "$OUT"
 
 # assemble runtime
